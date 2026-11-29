@@ -1,0 +1,1 @@
+2400 exact drift instances and 14400 finite graphs checked; d=2 mean matches.

@@ -1,0 +1,106 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\title[Common descendants in a random DAG]{A limiting law for common descendants in the uniform random directed acyclic graph}
+\date{29 November 2026}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{7}
+\begin{document}
+\begin{abstract}
+In the uniform random $d$-out directed acyclic graph, we identify the limiting law of the number of common descendants of two consecutive large vertices for every fixed $d\ge2$. The limit is a homogeneous function of two independent gamma variables. Tracking the two explorations together at sparse levels identifies the amplitude of their union as the sum of the same two amplitudes. The dense-window evolution then gives a joint limit to which inclusion--exclusion applies.
+\end{abstract}
+\maketitle
+
+\section{Statement and model}
+In a single growing directed graph, each vertex $j\ge2$ sends $d$ arrows independently and uniformly to $\{1,\dots,j-1\}$, with replacement. All choices at different vertices are independent. Write $D_j$ for the vertices reachable from $j$, including $j$. Burghart asks for the asymptotic distribution of the intersection for consecutive starts and obtains its limiting first moment \cite{burghart}. Janson states the binary problem and develops the single-start distribution and descending exploration \cite{janson}. We use that method for the two starts and their union, preserving their joint dependence.
+
+\begin{theorem}
+Let $d\ge2$ be fixed, $G_1,G_2$ independent gamma variables of shape $d/(d-1)$ and unit scale, and $c_d=\pi(d-1)^{1/d}/[d\sin(\pi/d)]$. Then
+\[
+n^{-(d-1)/d}\lvert D_n\cap D_{n+1}\rvert
+ \ \Longrightarrow\ c_d\{G_1^{1/d}+G_2^{1/d}-(G_1+G_2)^{1/d}\}.
+\]
+\end{theorem}
+The expression is positive by strict subadditivity of the power on positive inputs. It is continuous, homogeneous of degree $1/d$, and nonconstant on the support of $(G_1,G_2)$. The two individual terms and the union term are evaluated on the same random pair.
+
+\section{A common sparse initialization}
+Set $r=d-1$, $N=n^{r/d}$. The event that an arrow from $n+1$ hits $n$ has probability at most $d/n$. Conditional on its complement, each start sends $d$ independent uniform arrows into $[n-1]=\{1,\ldots,n-1\}$, independently across starts and independently of the smaller graph. We work conditionally and remove the conditioning at the end.
+
+Observe the three explorations indexed by the nonempty subsets of the two starts. The two-start exploration follows a union of vertices and counts the arrows of a previously discovered vertex once. At level $k$, let $Y_k$ count pending arrows with endpoints in $[k]$ in the chosen exploration. Outside vertices and the identities of arrows discovered to hit previous levels have been exposed. Conditional on this exploration's history $\mathcal F_k$, its pending endpoints are independently uniform in $[k]$. Indeed, revealing which arrows hit $k$ leaves the residual endpoints independently uniform below $k$, and outgoing arrows at a newly discovered vertex $k$ are fresh. Thus, writing $Z_k$ for the number of hits and $J_k=\ind_{\{Z_k>0\}}$, for $k\ge2$ we have
+\[
+Z_k\mid\mathcal F_k\sim{\rm Bin}(Y_k,1/k),\qquad
+Y_{k-1}=Y_k-Z_k+dJ_k.
+\]
+The starting population at $n-1$ is $d$ or $2d$. The count below the two starting levels is $\sum_{k=1}^{n-1}J_k$, with $J_1=\ind_{\{Y_1>0\}}$. The conditional recursion is used separately in each marginal filtration.
+
+Let $R_k=\prod_{i=1}^r(k+i)$, $W_k=R_kY_k$. Since $R_k/R_{k-1}=1+r/k$, the conditional decrease of $W$ in descending time is
+\[
+D_k=W_k-\E(W_{k-1}\mid\mathcal F_k)
+=dR_{k-1}\{Y_k/k-1+(1-1/k)^{Y_k}\}.
+\]
+For any hit count $z$, $0\le z-\ind_{\{z>0\}}\le\binom z2$. Taking conditional expectations gives $0\le D_k\le C W_k^2/k^{d+1}$. Here and below $C$ can depend on $d$. Further,
+$\Var(W_{k-1}\mid\mathcal F_k)\le C R_{k-1}^2Y_k/k$ because the conditional variances of both $Z_k$ and $J_k$ are bounded by $Y_k/k$. Supermartingality gives $\E W_k\le C n^r$. The expected conditional variances are consequently bounded by $C n^r k^{d-2}$. Squaring the nonnegative conditional mean, which is at most $W_k$, and summing these variances now gives $\E W_k^2\le C n^{2r}$ throughout.
+
+Fix $u\in(0,1)$ and $b>1$, and put $j=\lfloor un\rfloor$, $h=\lfloor bN\rfloor$. Eventually $2\le h<j\le n-1$. Summing the variance bound up to $j$ gives the normalized martingale part of $W_h-W_j$ an $L^2$ norm at most $C u^{r/2}$. The expected sum of conditional decreases, divided by $n^r$, is at most $C n^r h^{-d}$. Hence
+\[
+\limsup_{n\to\infty}\E\bigl|W_h/n^r-W_j/n^r\bigr|
+ \le C(u^{r/2}+b^{-d}).
+\tag{1}
+\]
+
+For fixed $u$, let $B_1,B_2$ be independent continuous-time branching populations each started from $d$ particles, each particle independently replaced by $d$ at rate one. Couple their evolution to the two explorations down to $j$. Use time steps $\log(k/(k-1))$: each existing clock rings before the step ends with probability $1/k$, independently. Until there is a step with two or more splits or hits, each hit discovers a new, singly colored vertex, the active arrows agree with the two branching populations, and their sum is the union. Shared revelation of the hit indicators is valid up to that time since the pending arrows occupy distinct random slots and endpoints below the current level remain unrevealed. With total population bounded by $M$, the chance of two splits in a step, including a newborn splitting, is $O_d(M^2/k^2)$: up to the second split the total rate is at most $M+r$. Multiple original hits are covered by the same clock coupling. Summing to $j$ gives $O_d(M^2/(un))$. The increasing branching populations have bounded expectation at every fixed time, so the probability of exceeding $M$ tends to zero as $M\to\infty$. The total time tends to $t=\log(1/u)$, a deterministic time with no jump almost surely. Since $R_j/n^r\to u^r$, the normalized triple at $j$ tends in law to
+\[
+u^r\bigl(B_1(t),B_2(t),B_1(t)+B_2(t)\bigr).
+\]
+For a single initial particle, its generating function solves $\partial_t F=F^d-F$, $F_0(s)=s$, by conditioning on its first split. The solution is $F_t(s)=s[e^{rt}(1-s^r)+s^r]^{-1/r}$. Substituting $s=\exp(-\lambda e^{-rt})$ gives limit $(1+r\lambda)^{-1/r}$. Starting from $d$ independent particles raises the generating function to power $d$. Thus as $u\downarrow0$ the last triple tends to $\Xi=(\xi_1,\xi_2,\xi_1+\xi_2)$ with $\xi_i=rG_i$. For the triple $U$ of values $W_h/n^r$, (1) consequently gives, for every bounded 1-Lipschitz test $f$,
+\[
+\limsup_{n\to\infty}|\E f(U)-\E f(\Xi)|\le Cb^{-d}.
+\tag{2}
+\]
+Here the three marginal $L^1$ errors add, and we first let $n\to\infty$, then $u\downarrow0$.
+
+\section{The dense window and its cutoffs}
+Fix $0<a<b$, $b>1$, and start at $x_0=h/N$. For $x=k/N$, $y=Y_k/N$, the conditional mean increment of $Y/N$ per downward step, divided by $1/N$, is
+\[
+-y/x+d(1-e^{-y/x})+O(1/N)
+\]
+uniformly for $a\le x\le b$ and bounded $y$, by expanding $\log(1-1/k)$. The backward evolution is therefore compared with the solution
+\[
+y'(x)=y(x)/x-d(1-e^{-y(x)/x}),\qquad y(x_0)=Y_h/N.
+\tag{3}
+\]
+Here is the justification for random initialization. The starting values are tight by $\E W_h\le C n^r$ and $N^d=n^r$. Deterministically $Y_k\le Y_h+dh$ on the window. Stop when the scaled chain passes a fixed cutoff. Up to stopping, the total variance of its scaled martingale increments is $O(1/N)$ by the conditional variance bound on $-Z_k+dJ_k$; Doob's inequality makes the maximum cumulative noise $o_P(1)$. For bounded initial data the nonnegative solution of (3) grows by at most $d$ per unit of backward time. Its drift is Lipschitz in $y$ on the window, and its uniform local Euler error on bounded sets is $O(1/N^2)$. Thus the pathwise maximum error satisfies the discrete Gr\"onwall bound obtained by summing the local errors and the martingale increments: the error at each step is bounded by the supremum cumulative noise plus $O(1/N)$ plus $C/N$ times the sum of preceding absolute errors. Take the cutoff above the initial bound plus $db$, then use tightness to remove the initial bound. Uniformly on the sampled window the chain follows (3) with error $o_P(1)$. Applying this separately to three coordinates gives the joint approximation by a union bound.
+
+Putting $g=y/x$ gives $g'=-d(1-e^{-g})/x$, hence $e^g-1=K/x^d$ with $K=x_0^d(e^{Y_h/h}-1)$. Uniformly on the window the conditional probabilities of $J_k=1$ are thus $K/(K+(k/N)^d)+o_P(1)$. Centering $J_k$ by its own conditional probability yields a martingale sum of variance at most $h$. Dividing by $N$ makes the centering error $o_P(1)$. The Riemann sum for tight $K$ consequently gives the normalized window count as
+\[
+\int_a^b\frac{K}{K+x^d}\,dx+o_P(1).
+\tag{4}
+\]
+At $K=0$ the integrand is zero. Below the window the omitted count costs at most $a+O(1/N)$ after normalization. Above it, $\E J_k\le\E Y_k/k$ gives expected normalized cost at most $C N^{-1}n^r\sum_{k>h}k^{-d}\le C'b^{1-d}$. The starting vertices cost at most $2/N$.
+
+In one coordinate write $U=W_h/n^r$. At fixed $b$,
+$x_0^dY_h/h=(h^r/R_h)U$. On $U\le L$, Taylor's exponential remainder gives
+\[
+|K-U|\le o_n(1)+C L^2 b^{-d}\exp(2L/b^d).
+\]
+All three $U$'s are uniformly tight by their bounded first moments. Therefore $K-U$ tends to zero in probability in the iterated limit $b\to\infty$ after $n\to\infty$. In conjunction with (2) this identifies the iterated joint limit of the three parameters as $\Xi$.
+
+For $q\ge0$ the full integral is
+$\int_0^\infty q/(q+x^d)\,dx=\pi q^{1/d}/[d\sin(\pi/d)]$,
+by substitution and the beta integral, with value zero at $q=0$. On $K\le L$ its difference from the window integral is at most $a+L b^{1-d}/(d-1)$. Apply tightness to $K>L$ and combine (2)--(4) with the bounds on omitted counts. In bounded-Lipschitz tests one can first approximate the continuous coordinatewise power map inside the test by a Lipschitz function on a common tight compact set. Taking $n\to\infty$ in the estimates, then $b\to\infty$ and $a\downarrow0$, gives joint convergence of the two singleton counts and the union count, scaled by $N$, to $\pi/[d\sin(\pi/d)]$ times the componentwise $1/d$ powers of $\Xi$. Inclusion--exclusion proves the claimed intersection law. Undoing the conditioning changes probabilities by at most $d/n$.
+
+\paragraph*{Research disclosure} DannyExperiments directed the work. AI systems assisted with discovery and proof development. ChatGPT Astra 6.2 and Codex agents reviewed the argument and prepared this manuscript. GPT-6.2 Sol investigated prior work. Internally reviewed, not peer reviewed.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

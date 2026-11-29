@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the versioned manuscript."
+title: "A limiting law for common descendants in the uniform random directed acyclic graph"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+doi: "10.5281/zenodo.24642303"
+date-released: 2026-11-29
+repository-code: "https://github.com/DannyExperiments/common-descendants-random-dag"
+keywords:
+  - random directed acyclic graphs
+  - common descendants
+  - weak convergence
+  - branching processes
+  - fluid limits

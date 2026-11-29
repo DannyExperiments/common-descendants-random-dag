@@ -1,0 +1,7 @@
+Lean 4.30.0, two files copied into a fresh directory.
+lean -DwarningAsError=true Frontier.lean exited 0.
+'CommonDescendants.weight_shift' depends on axioms: [propext, Quot.sound]
+'CommonDescendants.collision_accounting' depends on axioms: [propext, Quot.sound]
+'CommonDescendants.excess_le_pairs' depends on axioms: [propext, Quot.sound]
+'CommonDescendants.next_le_linear' depends on axioms: [propext, Quot.sound]
+Changing 2 to 3 in the ordered-pair bound fails the kernel check (mathematically false at z=2).

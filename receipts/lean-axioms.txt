@@ -1,0 +1,4 @@
+'CommonDescendants.weight_shift' depends on axioms: [propext, Quot.sound]
+'CommonDescendants.collision_accounting' depends on axioms: [propext, Quot.sound]
+'CommonDescendants.excess_le_pairs' depends on axioms: [propext, Quot.sound]
+'CommonDescendants.next_le_linear' depends on axioms: [propext, Quot.sound]

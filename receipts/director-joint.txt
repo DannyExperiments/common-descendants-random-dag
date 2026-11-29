@@ -1,0 +1,4 @@
+n=4 d=2: 324 equiprobable graphs and 10 joint count outcomes match exactly.
+n=5 d=2: 9216 equiprobable graphs and 20 joint count outcomes match exactly.
+n=4 d=3: 5832 equiprobable graphs and 10 joint count outcomes match exactly.
+PASS: finite joint laws only.
